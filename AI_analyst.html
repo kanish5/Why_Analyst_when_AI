@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Era: Why Analysts Still Matter</title>
+  <style>
+    /* =========================
+       LinkedIn Poster (1080x1350)
+       Colors allowed: Black, Blue, Yellow, Purple, Dark Green
+       ========================= */
+
+    :root{
+      --black:#0B0F14;
+      --blue:#2563EB;      /* strong blue */
+      --yellow:#FACC15;    /* bright yellow */
+      --purple:#7C3AED;    /* vivid purple */
+      --dgreen:#0F766E;    /* dark green/teal */
+      --white:#FFFFFF;     /* used for readability (not requested, remove if you want strict 5 colors only) */
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:#111; /* outside poster only */
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    /* Canvas = export this */
+    .canvas{
+      width:1080px;
+      height:1350px;
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+      background: var(--black);
+      color: rgba(255,255,255,.92);
+      padding:70px 72px 60px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+    }
+
+    /* Decorative blobs (only allowed colors) */
+    .blob{
+      position:absolute;
+      border-radius:999px;
+      filter: blur(0px);
+      opacity:.22;
+      pointer-events:none;
+    }
+    .blob.b1{ width:520px; height:520px; left:-220px; top:-190px; background: var(--blue); }
+    .blob.b2{ width:620px; height:620px; right:-290px; top:90px; background: var(--purple); opacity:.18; }
+    .blob.b3{ width:640px; height:640px; right:-320px; bottom:-330px; background: var(--dgreen); opacity:.18; }
+
+    /* Top pill tag */
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(250,204,21,.55);
+      background: rgba(250,204,21,.08);
+      color: var(--yellow);
+      font-weight:900;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:13px;
+      width:max-content;
+      position:relative;
+      z-index:2;
+    }
+    .tag .spark{
+      width:10px; height:10px;
+      border-radius:3px;
+      background: var(--yellow);
+      box-shadow: 0 0 0 4px rgba(250,204,21,.16);
+    }
+
+    h1{
+      margin:22px 0 14px 0;
+      font-size:60px;
+      line-height:1.05;
+      letter-spacing:-0.02em;
+      position:relative;
+      z-index:2;
+    }
+    .accent-blue{ color: var(--blue); font-weight:950; }
+    .accent-yellow{ color: var(--yellow); font-weight:950; }
+    .accent-purple{ color: var(--purple); font-weight:950; }
+    .accent-green{ color: var(--dgreen); font-weight:950; }
+
+    .subtitle{
+      margin:0 0 28px 0;
+      font-size:20px;
+      line-height:1.55;
+      max-width: 920px;
+      color: rgba(255,255,255,.86);
+      position:relative;
+      z-index:2;
+    }
+
+    /* Big divider strip */
+    .strip{
+      margin-top:18px;
+      border-radius:18px;
+      padding:16px 18px;
+      border:1px solid rgba(37,99,235,.35);
+      background: rgba(37,99,235,.08);
+      position:relative;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .strip .left{
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:-0.01em;
+    }
+    .strip .right{
+      font-size:16px;
+      color: rgba(255,255,255,.85);
+      font-weight:700;
+    }
+
+    /* Two-column cards */
+    .grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .card{
+      border-radius:22px;
+      padding:22px 22px 20px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* colored top border on each card (allowed colors) */
+    .card.da{ border-top:5px solid rgba(37,99,235,.95); }
+    .card.ba{ border-top:5px solid rgba(15,118,110,.95); }
+
+    .card h3{
+      margin:0 0 12px 0;
+      font-size:22px;
+      letter-spacing:-0.01em;
+    }
+    .pill{
+      display:inline-block;
+      margin-left:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:950;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      border:1px solid rgba(250,204,21,.50);
+      color: var(--yellow);
+      background: rgba(250,204,21,.10);
+      vertical-align:middle;
+    }
+
+    ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:12px;
+      font-size:17px;
+      line-height:1.45;
+      color: rgba(255,255,255,.88);
+    }
+    li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:3px;
+      margin-top:7px;
+      flex:0 0 auto;
+    }
+    .dot.blue{ background: var(--blue); }
+    .dot.green{ background: var(--dgreen); }
+    .dot.purple{ background: var(--purple); }
+    .dot.yellow{ background: var(--yellow); }
+
+    /* Takeaway band */
+    .takeaway{
+      margin-top:18px;
+      border-radius:22px;
+      padding:22px 22px;
+      border:1px solid rgba(124,58,237,.40);
+      background: rgba(124,58,237,.10);
+      position:relative;
+      z-index:2;
+    }
+    .takeaway .title{
+      font-size:28px;
+      font-weight:950;
+      margin:0 0 10px 0;
+      letter-spacing:-0.02em;
+    }
+    .takeaway .body{
+      margin:0;
+      font-size:18px;
+      line-height:1.5;
+      color: rgba(255,255,255,.88);
+    }
+
+    /* AI tools focus row */
+    .airow{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:14px;
+      position:relative;
+      z-index:2;
+    }
+    .chip{
+      border-radius:18px;
+      padding:14px 14px 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      min-height: 110px;
+    }
+    .chip .k{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+      font-weight:950;
+      letter-spacing:-0.01em;
+      font-size:16px;
+      color: rgba(255,255,255,.92);
+    }
+    .chip p{
+      margin:0;
+      font-size:14.5px;
+      line-height:1.35;
+      color: rgba(255,255,255,.82);
+    }
+
+    /* Footer */
+    .footer{
+      position:absolute;
+      left:72px;
+      right:72px;
+      bottom:36px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      z-index:2;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      color: rgba(255,255,255,.86);
+    }
+    .mark{
+      width:38px; height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background: var(--yellow);
+      color: var(--black);
+      font-weight:950;
+      letter-spacing:.02em;
+    }
+    .question{
+      font-weight:900;
+      color: rgba(255,255,255,.90);
+    }
+    .question span{
+      color: var(--yellow);
+    }
+
+    /* Optional safe border - remove if you want */
+    .safe{
+      position:absolute;
+      inset:24px;
+      border-radius:24px;
+      border:1px dashed rgba(250,204,21,.12);
+      pointer-events:none;
+      z-index:1;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="safe"></div>
+
+    <div class="tag"><span class="spark"></span> AI Era · Analytics</div>
+
+    <h1>
+      Why <span class="accent-yellow">Analysts</span> Still Matter<br/>
+      in the Age of <span class="accent-blue">AI</span>
+    </h1>
+
+    <p class="subtitle">
+      AI can process data fast — but it can’t fully understand priorities, trade-offs, and consequences.
+      That’s why companies still hire <span class="accent-yellow">Data Analysts</span> and
+      <span class="accent-yellow">Business Analysts</span>: to turn information into decisions.
+    </p>
+
+    <div class="strip">
+      <div class="left">AI produces outputs. Analysts create <span class="accent-yellow">direction</span>.</div>
+      <div class="right">Context • Judgment • Accountability</div>
+    </div>
+
+    <div class="grid">
+      <div class="card da">
+        <h3>Data Analyst <span class="pill">DA</span></h3>
+        <ul>
+          <li><span class="dot blue"></span><span><b class="accent-blue">Answers:</b> What’s happening — and why?</span></li>
+          <li><span class="dot purple"></span><span>Turns messy data into <b class="accent-purple">reliable insights</b></span></li>
+          <li><span class="dot yellow"></span><span>Validates AI outputs to avoid <b class="accent-yellow">wrong conclusions</b></span></li>
+          <li><span class="dot blue"></span><span>Measures impact with <b class="accent-blue">KPIs</b>, experiments, and trends</span></li>
+        </ul>
+      </div>
+
+      <div class="card ba">
+        <h3>Business Analyst <span class="pill">BA</span></h3>
+        <ul>
+          <li><span class="dot green"></span><span><b class="accent-green">Answers:</b> What should we do next?</span></li>
+          <li><span class="dot purple"></span><span>Frames problems + defines <b class="accent-purple">requirements</b></span></li>
+          <li><span class="dot yellow"></span><span>Aligns teams so insight becomes <b class="accent-yellow">action</b></span></li>
+          <li><span class="dot green"></span><span>Balances feasibility, risk, and ROI for <b class="accent-green">execution</b></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="title">
+        <span class="accent-blue">AI</span> is the engine. <span class="accent-yellow">Analysts</span> are the drivers.
+      </div>
+      <p class="body">
+        Data Analysts turn <span class="accent-blue">data → insight</span>. Business Analysts turn
+        <span class="accent-green">insight → action</span>. In the AI era, the best analysts use AI to think clearer,
+        move faster, and communicate better — not to outsource judgment.
+      </p>
+    </div>
+
+    <div class="airow">
+      <div class="chip">
+        <div class="k"><span class="dot yellow"></span>AI for <span class="accent-yellow">Reasoning</span></div>
+        <p>Problem framing, hypothesis generation, root-cause thinking, challenging assumptions.</p>
+      </div>
+      <div class="chip">
+        <div class="k"><span class="dot blue"></span>AI for <span class="accent-blue">Data Work</span></div>
+        <p>SQL drafting, exploration, validation, summarizing findings faster (while you stay in control).</p>
+      </div>
+      <div class="chip">
+        <div class="k"><span class="dot green"></span>AI for <span class="accent-green">Storytelling</span></div>
+        <p>Clear narratives, executive summaries, and recommendations that stakeholders can act on.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="brand">
+        <div class="mark">KT</div>
+        <div>Kanish Tyagi</div>
+      </div>
+      <div class="question">Question: <span>Is AI a threat or an amplifier</span> for analysts?</div>
+    </div>
+  </div>
+</body>
+</html>
